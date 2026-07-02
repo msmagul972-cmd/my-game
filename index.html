@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fantasy Blade Survival</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="phone-frame" aria-label="Fantasy Blade mobile game">
+      <canvas id="game" width="720" height="1280" aria-label="Swamp survival arena"></canvas>
+
+      <section class="hud" aria-label="Game status">
+        <div class="brand">
+          <span class="crest">FB</span>
+          <div>
+            <h1>Fantasy Blade</h1>
+            <p>Swamp survival</p>
+          </div>
+        </div>
+
+        <div class="hero-vitals">
+          <div class="hp-label">
+            <span>HP</span>
+            <strong id="hpText">100 / 100</strong>
+          </div>
+          <div class="hp-track" aria-label="Hero health">
+            <div id="hpFill" class="hp-fill"></div>
+          </div>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <span>Wave <strong id="wave">1</strong></span>
+          <span>Enemies <strong id="enemies">0</strong></span>
+          <span>Kills <strong id="kills">0</strong></span>
+          <span>Score <strong id="score">0</strong></span>
+        </div>
+      </section>
+
+      <div id="centerBanner" class="center-banner">
+        <h2>Fantasy Blade</h2>
+        <p>Survive the swamp. Drag left to move. Tap or hold Attack to swing your sword.</p>
+        <button id="startGame" type="button">Start Run</button>
+      </div>
+
+      <div id="upgradePanel" class="upgrade-panel hidden">
+        <h2>Choose Upgrade</h2>
+        <div id="upgradeChoices" class="upgrade-choices"></div>
+      </div>
+
+      <div class="bottom-ui">
+        <div class="move-stick" id="moveStick" aria-label="Move joystick">
+          <div class="stick-knob" id="stickKnob"></div>
+        </div>
+        <div class="action-stack">
+          <button id="touchAttack" class="touch-attack" type="button">Attack</button>
+          <button id="dashButton" class="touch-dash" type="button">Dash</button>
+        </div>
+      </div>
+
+      <button id="restart" class="restart-button" type="button">Restart</button>
+      <button id="attackButton" class="hidden" type="button">Swing Sword</button>
+      <div id="log" class="log" aria-live="polite"></div>
+    </section>
+
+    <section class="desktop-help" aria-label="Desktop controls">
+      <strong>Desktop controls:</strong> WASD or arrows to move, mouse to aim, click or Space to attack, Shift to dash.
+      <span>Weapon: Steel Sword · Attack <b id="damageText">22</b> · Speed <b id="speedText">240</b> · Range <b id="rangeText">92</b></span>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
